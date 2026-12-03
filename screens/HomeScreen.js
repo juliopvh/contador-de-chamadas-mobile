@@ -16,6 +16,8 @@ import { styles } from "../styles";
 import { colors } from "../colors";
 import { useSQLiteContext } from "expo-sqlite";
 import { salvarRegistro } from "../services/database";
+import MeuBotao from "../components/MeuBotao";
+
 
 export default function HomeScreen({ navigation }) {
   const db = useSQLiteContext();
@@ -253,26 +255,15 @@ export default function HomeScreen({ navigation }) {
           >
             <Text style={styles.textoBotao}>Ver resumo da meta</Text>
           </Pressable>
+          <br></br>
 
           {/* BOTÃO SALVAR RESULTADO */}
 
-          <Pressable
-            disabled={salvando}
-            style={[
-              styles.botao,
-              {
-                flex: 0,
-                width: "100%",
-                backgroundColor: colors.success,
-                marginTop: 10,
-              },
-            ]}
+          <MeuBotao
+            titulo="Salvar resultado"
+            cor={colors.success}
             onPress={salvarNoHistorico}
-          >
-            <Text style={styles.textoBotao}>
-              {salvando ? "Salvando..." : "Salvar resultado"}
-            </Text>
-          </Pressable>
+          />
 
           {/* MENSAGEM DE CONFIRMAÇÃO */}
 

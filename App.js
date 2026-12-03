@@ -12,6 +12,7 @@ import { initializeDatabase } from "./services/database";
 import HomeScreen from "./screens/HomeScreen";
 import ResumoScreen from "./screens/ResumoScreen";
 import HistoricoScreen from "./screens/HistoricoScreen";
+import EditarRegistroScreen from "./screens/EditarRegistroScreen";
 
 // CONFIGURAÇÃO DO SQLITE PARA WEB
 // Executa antes de abrir o banco no navegador.
@@ -78,6 +79,16 @@ export default function App() {
             component={HistoricoScreen}
             options={{
               title: "Histórico de Metas",
+            }}
+          />
+
+          {/* TELA DE EDITAR */}
+
+          <Stack.Screen
+            name="EditarRegistro"
+            component={EditarRegistroScreen}
+            options={{
+              title: "Editar Registro",
             }}
           />
 

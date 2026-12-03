@@ -18,6 +18,7 @@ import {
 } from "expo-sqlite";
 
 import { colors } from "../colors";
+import RegistroCard from "../components/RegistroCard";
 
 import {
   listarHistorico,
@@ -26,7 +27,7 @@ import {
 } from "../services/database";
 
 
-export default function HistoricoScreen() {
+export default function HistoricoScreen({navigation}) {
 
   // CONECTANDO AO BANCO
   const db = useSQLiteContext();
@@ -48,6 +49,8 @@ export default function HistoricoScreen() {
       setCarregando(true);
 
       const dados = await listarHistorico(db);
+      console.log("Banco de dados",db.databasePath);
+      console.table(dados);
 
       setHistorico(dados);
 
@@ -194,77 +197,21 @@ export default function HistoricoScreen() {
 
   const renderItem = ({ item }) => (
 
-    <View
-      style={{
-        backgroundColor: "#FFFFFF",
-        padding: 16,
-        borderRadius: 14,
-        marginBottom: 12,
-        elevation: 2,
-      }}
-    >
+  <RegistroCard
+    registro={item}
 
-      <Text
-        style={{
-          fontSize: 17,
-          fontWeight: "bold",
-          color: "#0F172A",
-          marginBottom: 8,
-        }}
-      >
-        {item.nome}
-      </Text>
+    aoEditar={() =>
+      navigation.navigate("EditarRegistro", {
+        registro: item
+      })
+    }
 
+    aoExcluir={() =>
+      removerRegistro(item.id)
+    }
+  />
 
-      <Text style={{ color: "#64748B" }}>
-        Resultado: {item.contador} / {item.meta}
-      </Text>
-
-
-      <Text style={{ color: "#64748B" }}>
-        Progresso: {item.progresso}%
-      </Text>
-
-
-      <Text
-        style={{
-          color: "#64748B",
-          fontSize: 12,
-          marginTop: 8,
-        }}
-      >
-        Data: {formatarData(item.data)}
-      </Text>
-
-
-      {/* BOTÃO EXCLUIR */}
-
-      <Pressable
-        style={{
-          backgroundColor: colors.danger,
-          padding: 10,
-          borderRadius: 8,
-          marginTop: 12,
-          alignItems: "center",
-        }}
-        onPress={() => removerRegistro(item.id)}
-      >
-
-        <Text
-          style={{
-            color: "#FFFFFF",
-            fontWeight: "bold",
-          }}
-        >
-          Excluir registro
-        </Text>
-
-      </Pressable>
-
-    </View>
-
-  );
-
+);
 
   // ==================================
   // INTERFACE DA TELA
