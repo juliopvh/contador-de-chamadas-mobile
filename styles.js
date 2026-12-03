@@ -1,6 +1,5 @@
 //Style.js
 import { StyleSheet } from "react-native";
-import { colors } from "./colors";
 
 export const styles = StyleSheet.create({
   // TELA PRINCIPAL
@@ -21,12 +20,13 @@ export const styles = StyleSheet.create({
   cartao: {
     width: "100%",
     maxWidth: 430,
-    borderRadius: 22,
+    borderRadius: 20,
     padding: 22,
-    elevation: 4,
-    shadowColor: "#000000",
-    shadowOpacity: 0.12,
-    shadowRadius: 10,
+    elevation: 3,
+    shadowColor: "#0F172A",
+    shadowOpacity: 0.1,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
   },
 
   // TÍTULO
@@ -34,6 +34,7 @@ export const styles = StyleSheet.create({
     fontSize: 23,
     fontWeight: "700",
     textAlign: "center",
+    letterSpacing: -0.3,
   },
 
   // SUBTÍTULO
@@ -63,7 +64,7 @@ export const styles = StyleSheet.create({
 
   // VISOR
   visor: {
-    borderRadius: 18,
+    borderRadius: 16,
     padding: 20,
     alignItems: "center",
     marginBottom: 12,
@@ -77,6 +78,7 @@ export const styles = StyleSheet.create({
   numero: {
     fontSize: 52,
     fontWeight: "800",
+    letterSpacing: -1.5,
   },
 
   // META
@@ -94,7 +96,6 @@ export const styles = StyleSheet.create({
 
   barraProgresso: {
     height: 10,
-    backgroundColor: colors.progress,
     borderRadius: 20,
   },
 
@@ -133,22 +134,18 @@ export const styles = StyleSheet.create({
   },
 
   botaoMenos: {
-    backgroundColor: colors.primary,
     marginRight: 6,
   },
 
   botaoMais: {
-    backgroundColor: colors.success,
     marginLeft: 6,
   },
 
   botaoZerar: {
-    backgroundColor: colors.secondary,
     marginRight: 6,
   },
 
   botaoTema: {
-    backgroundColor: colors.purple,
     marginLeft: 6,
   },
 
@@ -160,6 +157,8 @@ export const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 15,
     fontWeight: "700",
+    letterSpacing: 0.2,
+    textAlign: "center",
   },
 
   // RODAPÉ

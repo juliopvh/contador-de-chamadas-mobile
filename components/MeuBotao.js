@@ -16,9 +16,11 @@ export default function MeuBotao({
       onPress={onPress}
       style={{
         backgroundColor: cor,
+        minHeight: 48,
         padding: 14,
-        borderRadius: 10,
+        borderRadius: 12,
         alignItems: "center",
+        justifyContent: "center",
       }}
     >
 
@@ -26,6 +28,8 @@ export default function MeuBotao({
         style={{
           color: "#FFFFFF",
           fontWeight: "bold",
+          letterSpacing: 0.2,
+          textAlign: "center",
         }}
       >
         {titulo}

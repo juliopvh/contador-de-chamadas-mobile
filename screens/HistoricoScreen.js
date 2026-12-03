@@ -27,7 +27,12 @@ import {
 } from "../services/database";
 
 
-export default function HistoricoScreen({navigation}) {
+export default function HistoricoScreen({ route, navigation }) {
+
+  // TEMA ESCOLHIDO NA TELA INICIAL
+  const { temaAtual = "light" } = route.params ?? {};
+
+  const tema = colors[temaAtual] || colors.light;
 
   // CONECTANDO AO BANCO
   const db = useSQLiteContext();
@@ -199,10 +204,12 @@ export default function HistoricoScreen({navigation}) {
 
   <RegistroCard
     registro={item}
+    tema={tema}
 
     aoEditar={() =>
       navigation.navigate("EditarRegistro", {
-        registro: item
+        registro: item,
+        temaAtual,
       })
     }
 
@@ -222,7 +229,7 @@ export default function HistoricoScreen({navigation}) {
     <View
       style={{
         flex: 1,
-        backgroundColor: colors.light.background,
+        backgroundColor: tema.background,
         padding: 16,
       }}
     >
@@ -231,7 +238,7 @@ export default function HistoricoScreen({navigation}) {
         style={{
           fontSize: 23,
           fontWeight: "bold",
-          color: colors.light.text,
+          color: tema.text,
           marginBottom: 15,
           textAlign: "center",
         }}
@@ -244,7 +251,7 @@ export default function HistoricoScreen({navigation}) {
 
         <ActivityIndicator
           size="large"
-          color={colors.primary}
+          color={tema.accent}
         />
 
       ) : (
@@ -259,7 +266,7 @@ export default function HistoricoScreen({navigation}) {
             <Text
               style={{
                 textAlign: "center",
-                color: colors.light.subtitle,
+                color: tema.subtitle,
                 marginTop: 40,
               }}
             >

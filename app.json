@@ -4,6 +4,7 @@
     "slug": "MeuPrimeiroApp",
     "version": "1.0.0",
     "orientation": "portrait",
+    "backgroundColor": "#0A0A0A",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {

@@ -15,8 +15,11 @@ export default function EditarRegistroScreen({ route, navigation }) {
   // CONECTAR AO BANCO
   const db = useSQLiteContext();
 
-  // RECEBER O REGISTRO SELECIONADO
-  const { registro } = route.params;
+  // RECEBER O REGISTRO SELECIONADO E O TEMA
+  const { registro, temaAtual = "light" } = route.params;
+
+  // TEMA ATUAL
+  const tema = colors[temaAtual] || colors.light;
 
   // ESTADOS DOS CAMPOS
   const [nome, setNome] = useState(registro.nome);
@@ -119,20 +122,20 @@ export default function EditarRegistroScreen({ route, navigation }) {
         flexGrow: 1,
         padding: 20,
         justifyContent: "center",
-        backgroundColor: colors.light.background,
+        backgroundColor: tema.background,
       }}
     >
       <View
         style={[
           styles.cartao,
           {
-            backgroundColor: "#FFFFFF",
+            backgroundColor: tema.surface,
             maxWidth: 450,
             alignSelf: "center",
           },
         ]}
       >
-        <Text style={[styles.titulo, { marginBottom: 20 }]}>
+        <Text style={[styles.titulo, { marginBottom: 20, color: tema.text }]}>
           Editar Registro
         </Text>
 
@@ -143,11 +146,12 @@ export default function EditarRegistroScreen({ route, navigation }) {
           valor={nome}
           aoAlterar={setNome}
           placeholder="Digite seu nome"
+          tema={tema}
         />
 
         {/* CAMPO CONTADOR */}
 
-        <Text style={{ fontWeight: "bold", marginBottom: 6 }}>
+        <Text style={{ fontWeight: "bold", marginBottom: 6, color: tema.text }}>
           Resultado do contador
         </Text>
 
@@ -156,7 +160,9 @@ export default function EditarRegistroScreen({ route, navigation }) {
             styles.input,
             {
               marginBottom: 18,
-              borderColor: "#CBD5E1",
+              borderColor: tema.border,
+              backgroundColor: tema.inputBackground,
+              color: tema.text,
             },
           ]}
           value={contador}
@@ -167,7 +173,7 @@ export default function EditarRegistroScreen({ route, navigation }) {
 
         {/* CAMPO META */}
 
-        <Text style={{ fontWeight: "bold", marginBottom: 6 }}>
+        <Text style={{ fontWeight: "bold", marginBottom: 6, color: tema.text }}>
           Meta definida
         </Text>
 
@@ -176,7 +182,9 @@ export default function EditarRegistroScreen({ route, navigation }) {
             styles.input,
             {
               marginBottom: 18,
-              borderColor: "#CBD5E1",
+              borderColor: tema.border,
+              backgroundColor: tema.inputBackground,
+              color: tema.text,
             },
           ]}
           value={meta}
@@ -224,12 +232,14 @@ export default function EditarRegistroScreen({ route, navigation }) {
           style={[
             styles.botao,
             {
-              backgroundColor: colors.secondary,
+              backgroundColor: tema.neutro,
             },
           ]}
           onPress={() => navigation.goBack()}
         >
-          <Text style={styles.textoBotao}>Cancelar</Text>
+          <Text style={[styles.textoBotao, { color: tema.neutroTexto }]}>
+            Cancelar
+          </Text>
         </Pressable>
       </View>
     </ScrollView>

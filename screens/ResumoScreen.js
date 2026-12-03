@@ -80,7 +80,12 @@ export default function ResumoScreen({ route, navigation }) {
           <View
             style={[styles.barraFundo, { backgroundColor: tema.progressTrack }]}
           >
-            <View style={[styles.barraProgresso, { width: `${progresso}%` }]} />
+            <View
+              style={[
+                styles.barraProgresso,
+                { width: `${progresso}%`, backgroundColor: tema.accent },
+              ]}
+            />
           </View>
 
           {/* RESULTADO */}
@@ -88,7 +93,7 @@ export default function ResumoScreen({ route, navigation }) {
             style={[
               styles.mensagem,
               {
-                color: contador >= meta ? colors.success : colors.warning,
+                color: contador >= meta ? colors.success : tema.subtitle,
                 marginTop: 20,
               },
             ]}
@@ -103,13 +108,15 @@ export default function ResumoScreen({ route, navigation }) {
             style={[
               styles.botao,
               {
-                backgroundColor: colors.primary,
+                backgroundColor: tema.accent,
                 marginTop: 15,
               },
             ]}
             onPress={() => navigation.goBack()}
           >
-            <Text style={styles.textoBotao}>Voltar ao início</Text>
+            <Text style={[styles.textoBotao, { color: tema.accentText }]}>
+              Voltar ao início
+            </Text>
           </Pressable>
         </View>
       </ScrollView>

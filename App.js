@@ -1,4 +1,4 @@
-import { NavigationContainer } from "@react-navigation/native";
+import { DarkTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 // IMPORTANDO SQLITE
@@ -23,6 +23,21 @@ if (process.env.EXPO_OS === "web") {
 // CRIANDO O NAVEGADOR
 const Stack = createNativeStackNavigator();
 
+// TEMA VISUAL DO NAVEGADOR
+// Evita o flash claro (fundo padrão cinza-claro) entre a troca de telas.
+const temaNavegador = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    background: "#0A0A0A",
+    card: "#0A0A0A",
+    text: "#FAFAFA",
+    border: "#2E2E33",
+    primary: "#EA580C",
+    notification: "#DC2626",
+  },
+};
+
 export default function App() {
 
   return (
@@ -35,20 +50,24 @@ export default function App() {
       }}
     >
 
-      <NavigationContainer>
+      <NavigationContainer theme={temaNavegador}>
 
         <Stack.Navigator
           initialRouteName="Inicio"
+          detachInactiveScreens={false}
           screenOptions={{
             headerStyle: {
-              backgroundColor: "#2563EB",
+              backgroundColor: "#0A0A0A",
             },
 
-            headerTintColor: "#FFFFFF",
+            headerTintColor: "#FAFAFA",
 
             headerTitleStyle: {
               fontWeight: "bold",
             },
+
+            animation: "none",
+            predictiveBackGestureEnabled: false,
           }}
         >
 
