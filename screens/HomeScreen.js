@@ -1,5 +1,5 @@
 //HomeScreen.js
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { StatusBar } from "expo-status-bar";
 
 import {
@@ -17,31 +17,29 @@ import { colors } from "../colors";
 import { useSQLiteContext } from "expo-sqlite";
 import { salvarRegistro } from "../services/database";
 import MeuBotao from "../components/MeuBotao";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
-// TEMAS DISPONÍVEIS NO APP
-const TEMAS = ["light", "dark", "purpleTheme", "terminal"];
-
-const NOMES_TEMAS = {
-  light: "Claro",
-  dark: "Escuro",
-  purpleTheme: "Roxo",
-  terminal: "Terminal",
-};
+// IMPORTANDO O CONTEXTO GLOBAL (TEMA E NOME)
+import { useAppContext, NOMES_TEMAS } from "../contexts/AppContext";
 
 
 export default function HomeScreen({ navigation }) {
   const db = useSQLiteContext();
+
+  // TEMA E NOME VÊM DO CONTEXTO GLOBAL
+  const {
+    temaAtual,
+    tema,
+    proximoTema,
+    trocarTema,
+    nomeUsuario,
+    setNomeUsuario,
+  } = useAppContext();
+
   // ESTADOS
-  const [nome, setNome] = useState("");
   const [contador, setContador] = useState(0);
-  const [temaAtual, setTemaAtual] = useState("light");
 
   const [mensagemSalvamento, setMensagemSalvamento] = useState("");
   const [salvando, setSalvando] = useState(false);
-
-  // TEMA ATUAL
-  const tema = colors[temaAtual] || colors.light;
 
   // RESPONSIVIDADE
   const { width } = useWindowDimensions();
@@ -52,41 +50,11 @@ export default function HomeScreen({ navigation }) {
 
   const progresso = Math.min((contador / meta) * 100, 100);
 
-  // CARREGAR O TEMA SALVO AO ABRIR O APP
-  useEffect(() => {
-    const carregarTema = async () => {
-      try {
-        const salvo = await AsyncStorage.getItem("tema");
-
-        if (salvo && TEMAS.includes(salvo)) {
-          setTemaAtual(salvo);
-        }
-      } catch (erro) {
-        console.error("Erro ao carregar o tema:", erro);
-      }
-    };
-
-    carregarTema();
-  }, []);
-
-  // ALTERNAR TEMAS (claro → escuro → roxo → terminal)
-  const proximoTema = TEMAS[(TEMAS.indexOf(temaAtual) + 1) % TEMAS.length];
-
-  const trocarTema = () => {
-    setTemaAtual(proximoTema);
-
-    AsyncStorage.setItem("tema", proximoTema).catch((erro) =>
-      console.error("Erro ao salvar o tema:", erro)
-    );
-  };
-
   // ABRIR TELA DE RESUMO
   const abrirResumo = () => {
     navigation.navigate("Resumo", {
-      nome: nome.trim() || "Estudante",
       contador,
       meta,
-      temaAtual,
     });
   };
 
@@ -102,7 +70,7 @@ export default function HomeScreen({ navigation }) {
     try {
       // CRIANDO O REGISTRO
       const registro = {
-        nome: nome.trim() || "Estudante",
+        nome: nomeUsuario.trim() || "Estudante",
 
         contador: contador,
 
@@ -178,14 +146,16 @@ export default function HomeScreen({ navigation }) {
             ]}
             placeholder="Digite seu nome"
             placeholderTextColor={tema.subtitle}
-            value={nome}
-            onChangeText={setNome}
+            value={nomeUsuario}
+            onChangeText={setNomeUsuario}
           />
 
           {/* SAUDAÇÃO */}
 
           <Text style={[styles.boasVindas, { color: tema.text }]}>
-            {nome.trim() ? `Olá, ${nome.trim()}!` : "Olá, estudante!"}
+            {nomeUsuario.trim()
+              ? `Olá, ${nomeUsuario.trim()}!`
+              : "Olá, estudante!"}
           </Text>
 
           {/* PROGRESSO */}
@@ -310,9 +280,10 @@ export default function HomeScreen({ navigation }) {
 
           <View style={{ marginTop: 10 }}>
             <MeuBotao
-              titulo="Salvar resultado"
+              titulo={salvando ? "Salvando..." : "Salvar resultado"}
               cor={colors.success}
               onPress={salvarNoHistorico}
+              disabled={salvando}
             />
           </View>
 
@@ -342,7 +313,7 @@ export default function HomeScreen({ navigation }) {
                 marginTop: 10,
               },
             ]}
-            onPress={() => navigation.navigate("Historico", { temaAtual })}
+            onPress={() => navigation.navigate("Historico")}
           >
             <Text style={[styles.textoBotao, { color: tema.neutroTexto }]}>
               Ver histórico

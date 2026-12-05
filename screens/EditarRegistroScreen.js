@@ -11,15 +11,18 @@ import { styles } from "../styles";
 import { atualizarRegistro } from "../services/database";
 import CampoTexto from "../components/CampoTexto";
 
+// IMPORTANDO O CONTEXTO GLOBAL (TEMA)
+import { useAppContext } from "../contexts/AppContext";
+
 export default function EditarRegistroScreen({ route, navigation }) {
   // CONECTAR AO BANCO
   const db = useSQLiteContext();
 
-  // RECEBER O REGISTRO SELECIONADO E O TEMA
-  const { registro, temaAtual = "light" } = route.params;
+  // TEMA GLOBAL
+  const { tema } = useAppContext();
 
-  // TEMA ATUAL
-  const tema = colors[temaAtual] || colors.light;
+  // RECEBER O REGISTRO SELECIONADO
+  const { registro } = route.params;
 
   // ESTADOS DOS CAMPOS
   const [nome, setNome] = useState(registro.nome);

@@ -6,17 +6,15 @@ import { Text, View, Pressable, ScrollView } from "react-native";
 import { styles } from "../styles";
 import { colors } from "../colors";
 
-export default function ResumoScreen({ route, navigation }) {
-  // 1. RECEBENDO OS DADOS DA TELA ANTERIOR
-  const {
-    nome = "Estudante",
-    contador = 0,
-    meta = 10,
-    temaAtual = "light",
-  } = route.params ?? {};
+// Importando Context API
+import { useAppContext } from "../contexts/AppContext";
 
-  // 2. SELECIONANDO O TEMA
-  const tema = colors[temaAtual] || colors.light;
+export default function ResumoScreen({ route, navigation }) {
+  // 1. ACESSANDO OS DADOS DO CONTEXTO GLOBAL
+  const { temaAtual, tema, nomeUsuario } = useAppContext();
+
+  // 2. RECEBENDO OS DADOS DA TELA ANTERIOR
+  const { contador = 0, meta = 10 } = route.params ?? {};
 
   // 3. CALCULANDO O PROGRESSO
   const progresso = meta > 0 ? Math.min((contador / meta) * 100, 100) : 0;
@@ -35,7 +33,7 @@ export default function ResumoScreen({ route, navigation }) {
 
           {/* NOME DO USUÁRIO */}
           <Text style={[styles.subtitulo, { color: tema.subtitle }]}>
-            Olá, {nome}!
+            Olá, {nomeUsuario.trim() || "Estudante"}!
           </Text>
 
           {/* CONTADOR */}

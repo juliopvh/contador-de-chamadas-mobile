@@ -7,12 +7,14 @@ import {
 export default function MeuBotao({
   titulo,
   cor,
-  onPress
+  onPress,
+  disabled = false
 }) {
 
   return (
 
     <Pressable
+      disabled={disabled}
       onPress={onPress}
       style={{
         backgroundColor: cor,
@@ -21,6 +23,7 @@ export default function MeuBotao({
         borderRadius: 12,
         alignItems: "center",
         justifyContent: "center",
+        opacity: disabled ? 0.6 : 1,
       }}
     >
 

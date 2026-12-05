@@ -1,13 +1,17 @@
 // COMPONENTE MEU CARTÃO PARA AGRUPAR DE FORMA PADRONIZADA
 import { View } from "react-native";
 
-export default function MeuCartao({ children }) {
+import { colors } from "../colors";
+
+export default function MeuCartao({ children, tema = colors.light }) {
 
   return (
 
     <View
       style={{
-        backgroundColor: "#FFFFFF",
+        backgroundColor: tema.surface,
+        borderWidth: 1,
+        borderColor: tema.border,
         padding: 20,
         borderRadius: 20,
         marginBottom: 15,

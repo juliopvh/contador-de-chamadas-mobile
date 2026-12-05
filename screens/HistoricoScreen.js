@@ -20,6 +20,9 @@ import {
 import { colors } from "../colors";
 import RegistroCard from "../components/RegistroCard";
 
+// IMPORTANDO O CONTEXTO GLOBAL (TEMA)
+import { useAppContext } from "../contexts/AppContext";
+
 import {
   listarHistorico,
   excluirRegistro,
@@ -27,12 +30,10 @@ import {
 } from "../services/database";
 
 
-export default function HistoricoScreen({ route, navigation }) {
+export default function HistoricoScreen({ navigation }) {
 
-  // TEMA ESCOLHIDO NA TELA INICIAL
-  const { temaAtual = "light" } = route.params ?? {};
-
-  const tema = colors[temaAtual] || colors.light;
+  // TEMA GLOBAL
+  const { tema } = useAppContext();
 
   // CONECTANDO AO BANCO
   const db = useSQLiteContext();
@@ -47,7 +48,7 @@ export default function HistoricoScreen({ route, navigation }) {
   // CARREGAR HISTÓRICO DO SQLITE
   // ==================================
 
-  const carregarHistorico = async () => {
+  const carregarHistorico = useCallback(async () => {
 
     try {
 
@@ -74,7 +75,7 @@ export default function HistoricoScreen({ route, navigation }) {
 
     }
 
-  };
+  }, [db]);
 
 
   // ATUALIZAR AO ABRIR A TELA
@@ -83,19 +84,8 @@ export default function HistoricoScreen({ route, navigation }) {
 
       carregarHistorico();
 
-    }, [db])
+    }, [carregarHistorico])
   );
-
-
-  // ==================================
-  // FORMATAR DATA
-  // ==================================
-
-  const formatarData = (data) => {
-
-    return new Date(data).toLocaleString("pt-BR");
-
-  };
 
 
   // ==================================
@@ -128,6 +118,8 @@ export default function HistoricoScreen({ route, navigation }) {
               await carregarHistorico();
 
             } catch (erro) {
+
+              console.error(erro);
 
               Alert.alert(
                 "Erro",
@@ -178,6 +170,8 @@ export default function HistoricoScreen({ route, navigation }) {
 
             } catch (erro) {
 
+              console.error(erro);
+
               Alert.alert(
                 "Erro",
                 "Não foi possível limpar o histórico."
@@ -209,7 +203,6 @@ export default function HistoricoScreen({ route, navigation }) {
     aoEditar={() =>
       navigation.navigate("EditarRegistro", {
         registro: item,
-        temaAtual,
       })
     }
 

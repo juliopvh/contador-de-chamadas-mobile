@@ -7,6 +7,9 @@ import {
 
 import { colors } from "../colors";
 
+// IMPORTANDO O COMPONENTE REUTILIZÁVEL DE CARTÃO
+import MeuCartao from "./MeuCartao";
+
 export default function RegistroCard({
   registro,
   aoEditar,
@@ -16,33 +19,39 @@ export default function RegistroCard({
 
   return (
 
-    <View
-      style={{
-        backgroundColor: tema.surface,
-        padding: 16,
-        borderRadius: 16,
-        marginBottom: 12,
-        borderWidth: 1,
-        borderColor: tema.border,
-        elevation: 2,
-        shadowColor: "#0F172A",
-        shadowOpacity: 0.06,
-        shadowRadius: 8,
-        shadowOffset: { width: 0, height: 2 },
-      }}
-    >
+    <MeuCartao tema={tema}>
+
+      {/* NOME DO USUÁRIO */}
 
       <Text style={{ fontWeight: "bold", fontSize: 17, color: tema.text }}>
         {registro.nome}
       </Text>
 
+      {/* RESULTADO */}
+
       <Text style={{ color: tema.subtitle, marginTop: 2 }}>
         Resultado: {registro.contador} / {registro.meta}
       </Text>
 
+      {/* PROGRESSO */}
+
       <Text style={{ color: tema.subtitle }}>
         Progresso: {registro.progresso}%
       </Text>
+
+      {/* DATA */}
+
+      <Text
+        style={{
+          color: tema.subtitle,
+          fontSize: 12,
+          marginTop: 8,
+        }}
+      >
+        Data: {new Date(registro.data).toLocaleString("pt-BR")}
+      </Text>
+
+      {/* BOTÕES */}
 
       <View style={{ flexDirection: "row", gap: 8, marginTop: 12 }}>
 
@@ -82,7 +91,7 @@ export default function RegistroCard({
 
       </View>
 
-    </View>
+    </MeuCartao>
 
   );
 
