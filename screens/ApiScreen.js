@@ -12,7 +12,12 @@ import {
 // IMPORTANDO AS FUNÇÕES DA API
 import { buscarUsuarios, buscarPublicacoes } from "../services/api";
 
+// IMPORTANDO O CONTEXTO DE TEMA
+import { useAppContext } from "../contexts/AppContext";
+
 export default function ApiScreen() {
+  const { tema } = useAppContext();
+
   // ESTADOS DOS USUÁRIOS
   const [usuarios, setUsuarios] = useState([]);
 
@@ -98,7 +103,7 @@ export default function ApiScreen() {
         style={{
           fontSize: 23,
           fontWeight: "bold",
-          color: "#1E3A8A",
+          color: tema.text,
           marginBottom: 15,
         }}
       >
@@ -108,7 +113,9 @@ export default function ApiScreen() {
       {usuarioSelecionado && (
         <View
           style={{
-            backgroundColor: "#DBEAFE",
+            backgroundColor: tema.surfaceAlt,
+            borderWidth: 1,
+            borderColor: tema.border,
             padding: 15,
             borderRadius: 12,
             marginBottom: 15,
@@ -118,43 +125,50 @@ export default function ApiScreen() {
             style={{
               fontSize: 19,
               fontWeight: "bold",
-              color: "#1E3A8A",
+              color: tema.text,
             }}
           >
             {usuarioSelecionado.name}
           </Text>
 
-          <Text>{usuarioSelecionado.email}</Text>
+          <Text style={{ color: tema.text }}>{usuarioSelecionado.email}</Text>
 
-          <Text>{usuarioSelecionado.phone}</Text>
+          <Text style={{ color: tema.text }}>{usuarioSelecionado.phone}</Text>
 
-          <Text>Cidade: {usuarioSelecionado.address.city}</Text>
+          <Text style={{ color: tema.text }}>
+            Cidade: {usuarioSelecionado.address.city}
+          </Text>
 
           <Text
             style={{
               fontWeight: "bold",
               marginTop: 12,
+              color: tema.text,
             }}
           >
             Publicações:
           </Text>
 
           {carregandoPublicacoes ? (
-            <ActivityIndicator color="#2563EB" />
+            <ActivityIndicator color={tema.primary} />
           ) : (
             publicacoes.map((item) => (
               <View
                 key={item.id}
                 style={{
-                  backgroundColor: "#FFFFFF",
+                  backgroundColor: tema.surface,
+                  borderWidth: 1,
+                  borderColor: tema.border,
                   padding: 10,
                   borderRadius: 8,
                   marginTop: 8,
                 }}
               >
-                <Text style={{ fontWeight: "bold" }}>{item.title}</Text>
+                <Text style={{ fontWeight: "bold", color: tema.text }}>
+                  {item.title}
+                </Text>
 
-                <Text>{item.body}</Text>
+                <Text style={{ color: tema.subtitle }}>{item.body}</Text>
               </View>
             ))
           )}
@@ -165,6 +179,7 @@ export default function ApiScreen() {
         style={{
           fontSize: 17,
           fontWeight: "bold",
+          color: tema.text,
           marginBottom: 10,
         }}
       >
@@ -181,14 +196,14 @@ export default function ApiScreen() {
     <View
       style={{
         flex: 1,
-        backgroundColor: "#F1F5F9",
+        backgroundColor: tema.background,
         padding: 15,
       }}
     >
       {carregando && usuarios.length === 0 ? (
-        <ActivityIndicator size="large" color="#2563EB" />
+        <ActivityIndicator size="large" color={tema.primary} />
       ) : erro !== "" && usuarios.length === 0 ? (
-        <Text style={{ color: "red" }}>{erro}</Text>
+        <Text style={{ color: tema.danger }}>{erro}</Text>
       ) : (
         <FlatList
           data={usuarios}
@@ -198,13 +213,18 @@ export default function ApiScreen() {
             <RefreshControl
               refreshing={atualizando}
               onRefresh={() => carregarUsuarios(true)}
+              tintColor={tema.subtitle}
+              colors={[tema.primary]}
+              progressBackgroundColor={tema.surface}
             />
           }
           renderItem={({ item }) => (
             <Pressable
               onPress={() => selecionarUsuario(item)}
               style={{
-                backgroundColor: "#FFFFFF",
+                backgroundColor: tema.surface,
+                borderWidth: 1,
+                borderColor: tema.border,
                 padding: 15,
                 borderRadius: 12,
                 marginBottom: 10,
@@ -214,17 +234,17 @@ export default function ApiScreen() {
                 style={{
                   fontSize: 17,
                   fontWeight: "bold",
-                  color: "#1E3A8A",
+                  color: tema.text,
                 }}
               >
                 {item.name}
               </Text>
 
-              <Text style={{ color: "#64748B" }}>{item.email}</Text>
+              <Text style={{ color: tema.subtitle }}>{item.email}</Text>
 
               <Text
                 style={{
-                  color: "#2563EB",
+                  color: tema.link,
                   marginTop: 8,
                   fontWeight: "bold",
                 }}

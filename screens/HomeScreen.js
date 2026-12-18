@@ -13,7 +13,6 @@ import {
 
 // IMPORTANDO ESTILOS E CORES
 import { styles } from "../styles";
-import { colors } from "../colors";
 import { useSQLiteContext } from "expo-sqlite";
 import { salvarRegistro } from "../services/database";
 import MeuBotao from "../components/MeuBotao";
@@ -21,7 +20,7 @@ import { useAppContext } from "../contexts/AppContext";
 
 export default function HomeScreen({ navigation }) {
   const db = useSQLiteContext();
-  const { temaAtual, tema, trocarTema, nomeUsuario, setNomeUsuario } =
+  const { temaAtual, tema, selecionarTema, nomeUsuario, setNomeUsuario } =
     useAppContext();
 
   // ESTADOS
@@ -38,6 +37,15 @@ export default function HomeScreen({ navigation }) {
   const meta = 10;
 
   const progresso = Math.min((contador / meta) * 100, 100);
+
+  // ESTILOS DE APOIO: BOTÃO SECUNDÁRIO NEUTRO (SEGUE O TEMA)
+  const botaoNeutro = {
+    backgroundColor: tema.surfaceAlt,
+    borderWidth: 1,
+    borderColor: tema.border,
+  };
+
+  const textoBotaoNeutro = { color: tema.text };
 
   // ABRIR TELA DE RESUMO
   const abrirResumo = () => {
@@ -100,6 +108,7 @@ export default function HomeScreen({ navigation }) {
             styles.cartao,
             {
               backgroundColor: tema.surface,
+              borderColor: tema.border,
               padding: telaPequena ? 15 : 22,
             },
           ]}
@@ -130,6 +139,15 @@ export default function HomeScreen({ navigation }) {
             value={nomeUsuario}
             onChangeText={setNomeUsuario}
             placeholder="Digite seu nome"
+            placeholderTextColor={tema.placeholder}
+            style={[
+              styles.input,
+              {
+                backgroundColor: tema.inputBackground,
+                borderColor: tema.border,
+                color: tema.text,
+              },
+            ]}
           />
 
           {/* SAUDAÇÃO */}
@@ -155,7 +173,12 @@ export default function HomeScreen({ navigation }) {
           <View
             style={[styles.barraFundo, { backgroundColor: tema.progressTrack }]}
           >
-            <View style={[styles.barraProgresso, { width: `${progresso}%` }]} />
+            <View
+              style={[
+                styles.barraProgresso,
+                { width: `${progresso}%`, backgroundColor: tema.progress },
+              ]}
+            />
           </View>
 
           <Text style={[styles.textoProgresso, { color: tema.subtitle }]}>
@@ -165,7 +188,7 @@ export default function HomeScreen({ navigation }) {
           {/* MENSAGEM */}
 
           {contador >= meta ? (
-            <Text style={[styles.mensagem, { color: colors.warning }]}>
+            <Text style={[styles.mensagem, { color: tema.warning }]}>
               Parabéns! Você concluiu a meta!
             </Text>
           ) : (
@@ -182,15 +205,22 @@ export default function HomeScreen({ navigation }) {
               style={[
                 styles.botao,
                 styles.botaoMenos,
+                botaoNeutro,
                 contador === 0 && styles.botaoDesabilitado,
               ]}
               onPress={() => setContador((valor) => Math.max(0, valor - 1))}
             >
-              <Text style={styles.textoBotao}>− Diminuir</Text>
+              <Text style={[styles.textoBotao, textoBotaoNeutro]}>
+                − Diminuir
+              </Text>
             </Pressable>
 
             <Pressable
-              style={[styles.botao, styles.botaoMais]}
+              style={[
+                styles.botao,
+                styles.botaoMais,
+                { backgroundColor: tema.primary },
+              ]}
               onPress={() => setContador((valor) => valor + 1)}
             >
               <Text style={styles.textoBotao}>+ Adicionar</Text>
@@ -200,14 +230,16 @@ export default function HomeScreen({ navigation }) {
           <Pressable
             style={[
               styles.botao,
+              botaoNeutro,
               {
-                backgroundColor: colors.primary,
                 marginTop: 10,
               },
             ]}
             onPress={() => navigation.navigate("API")}
           >
-            <Text style={styles.textoBotao}>Consultar API</Text>
+            <Text style={[styles.textoBotao, textoBotaoNeutro]}>
+              Consultar API
+            </Text>
           </Pressable>
           <View style={{ height: 10 }} />
 
@@ -216,39 +248,87 @@ export default function HomeScreen({ navigation }) {
           <Pressable
             style={[
               styles.botao,
+              botaoNeutro,
               {
-                backgroundColor: "#0F766E",
                 marginTop: 10,
                 marginBottom: 10,
               },
             ]}
             onPress={() => navigation.navigate("Tarefas")}
           >
-            <Text style={styles.textoBotao}>Gerenciador de Tarefas</Text>
+            <Text style={[styles.textoBotao, textoBotaoNeutro]}>
+              Gerenciador de Tarefas
+            </Text>
           </Pressable>
 
           {/* ZERAR E MUDAR TEMA */}
 
           <View style={styles.linhaBotoes}>
             <Pressable
-              style={[styles.botao, styles.botaoZerar]}
+              style={[styles.botao, styles.botaoZerar, botaoNeutro]}
               onPress={() => setContador(0)}
             >
-              <Text style={styles.textoBotao}>Zerar</Text>
-            </Pressable>
-
-            <Pressable
-              style={[styles.botao, styles.botaoTema]}
-              onPress={trocarTema}
-            >
-              <Text style={styles.textoBotao}>
-                {temaAtual === "light"
-                  ? "Tema escuro"
-                  : temaAtual === "dark"
-                    ? "Tema roxo"
-                    : "Tema claro"}
+              <Text style={[styles.textoBotao, textoBotaoNeutro]}>
+                Zerar
               </Text>
             </Pressable>
+          </View>
+
+          {/* SELETOR DE TEMA */}
+
+          <Text
+            style={{
+              fontSize: 12,
+              fontWeight: "700",
+              letterSpacing: 0.4,
+              color: tema.subtitle,
+              marginTop: 12,
+              marginBottom: 6,
+            }}
+          >
+            TEMA
+          </Text>
+
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            {[
+              { chave: "light", rotulo: "Claro" },
+              { chave: "dark", rotulo: "Escuro" },
+              { chave: "purpleTheme", rotulo: "Roxo" },
+            ].map((opcao) => {
+              const selecionado = temaAtual === opcao.chave;
+
+              return (
+                <Pressable
+                  key={opcao.chave}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: selecionado }}
+                  onPress={() => selecionarTema(opcao.chave)}
+                  style={({ pressed }) => ({
+                    flex: 1,
+                    paddingVertical: 10,
+                    borderRadius: 10,
+                    borderWidth: 1,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: selecionado
+                      ? tema.primary
+                      : tema.surfaceAlt,
+                    borderColor: selecionado ? tema.primary : tema.border,
+                    opacity: pressed ? 0.8 : 1,
+                  })}
+                >
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontWeight: "700",
+                      color: selecionado ? tema.onAccent : tema.text,
+                    }}
+                  >
+                    {opcao.rotulo}
+                  </Text>
+                </Pressable>
+              );
+            })}
           </View>
 
           {/* BOTÃO DE NAVEGAÇÃO */}
@@ -256,14 +336,16 @@ export default function HomeScreen({ navigation }) {
           <Pressable
             style={[
               styles.botao,
+              botaoNeutro,
               {
-                backgroundColor: colors.primary,
                 marginTop: 10,
               },
             ]}
             onPress={abrirResumo}
           >
-            <Text style={styles.textoBotao}>Ver resumo da meta</Text>
+            <Text style={[styles.textoBotao, textoBotaoNeutro]}>
+              Ver resumo da meta
+            </Text>
           </Pressable>
           <View style={{ height: 10 }} />
 
@@ -271,7 +353,7 @@ export default function HomeScreen({ navigation }) {
 
           <MeuBotao
             titulo={salvando ? "Salvando..." : "Salvar resultado"}
-            cor={colors.success}
+            cor={tema.primary}
             onPress={salvarNoHistorico}
           />
 
@@ -294,16 +376,18 @@ export default function HomeScreen({ navigation }) {
           <Pressable
             style={[
               styles.botao,
+              botaoNeutro,
               {
                 flex: 0,
                 width: "100%",
-                backgroundColor: colors.purple,
                 marginTop: 10,
               },
             ]}
             onPress={() => navigation.navigate("Historico")}
           >
-            <Text style={styles.textoBotao}>Ver histórico</Text>
+            <Text style={[styles.textoBotao, textoBotaoNeutro]}>
+              Ver histórico
+            </Text>
           </Pressable>
         </View>
 

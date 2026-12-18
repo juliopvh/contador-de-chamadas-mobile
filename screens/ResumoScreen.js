@@ -4,7 +4,6 @@ import { Text, View, Pressable, ScrollView } from "react-native";
 
 // Importando estilos e cores
 import { styles } from "../styles";
-import { colors } from "../colors";
 
 // Importando Context API
 import { useAppContext } from "../contexts/AppContext";
@@ -25,7 +24,12 @@ export default function ResumoScreen({ route, navigation }) {
       <StatusBar style={temaAtual === "light" ? "dark" : "light"} />
 
       <ScrollView contentContainerStyle={styles.conteudo}>
-        <View style={[styles.cartao, { backgroundColor: tema.surface }]}>
+        <View
+          style={[
+            styles.cartao,
+            { backgroundColor: tema.surface, borderColor: tema.border },
+          ]}
+        >
           {/* TÍTULO */}
           <Text style={[styles.titulo, { color: tema.text }]}>
             Resumo da Meta
@@ -80,7 +84,12 @@ export default function ResumoScreen({ route, navigation }) {
           <View
             style={[styles.barraFundo, { backgroundColor: tema.progressTrack }]}
           >
-            <View style={[styles.barraProgresso, { width: `${progresso}%` }]} />
+            <View
+              style={[
+                styles.barraProgresso,
+                { width: `${progresso}%`, backgroundColor: tema.progress },
+              ]}
+            />
           </View>
 
           {/* RESULTADO */}
@@ -88,7 +97,7 @@ export default function ResumoScreen({ route, navigation }) {
             style={[
               styles.mensagem,
               {
-                color: contador >= meta ? colors.success : colors.warning,
+                color: contador >= meta ? tema.success : tema.warning,
                 marginTop: 20,
               },
             ]}
@@ -103,7 +112,7 @@ export default function ResumoScreen({ route, navigation }) {
             style={[
               styles.botao,
               {
-                backgroundColor: colors.primary,
+                backgroundColor: tema.primary,
                 marginTop: 15,
               },
             ]}

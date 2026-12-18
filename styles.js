@@ -1,6 +1,5 @@
 //Style.js
 import { StyleSheet } from "react-native";
-import { colors } from "./colors";
 
 export const styles = StyleSheet.create({
   // TELA PRINCIPAL
@@ -23,8 +22,10 @@ export const styles = StyleSheet.create({
     maxWidth: 430,
     borderRadius: 22,
     padding: 22,
+    borderWidth: 1,
     elevation: 4,
     shadowColor: "#000000",
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.12,
     shadowRadius: 10,
   },
@@ -94,7 +95,6 @@ export const styles = StyleSheet.create({
 
   barraProgresso: {
     height: 10,
-    backgroundColor: colors.progress,
     borderRadius: 20,
   },
 
@@ -133,22 +133,18 @@ export const styles = StyleSheet.create({
   },
 
   botaoMenos: {
-    backgroundColor: colors.primary,
     marginRight: 6,
   },
 
   botaoMais: {
-    backgroundColor: colors.success,
     marginLeft: 6,
   },
 
   botaoZerar: {
-    backgroundColor: colors.secondary,
     marginRight: 6,
   },
 
   botaoTema: {
-    backgroundColor: colors.purple,
     marginLeft: 6,
   },
 

@@ -2,9 +2,11 @@ import { Text, Pressable, View } from "react-native";
 
 import MeuCartao from "./MeuCartao";
 
-import { colors } from "../colors";
+import { useAppContext } from "../contexts/AppContext";
 
 export default function RegistroCard({ registro, aoEditar, aoExcluir }) {
+  const { tema } = useAppContext();
+
   return (
     <MeuCartao>
       {/* NOME DO USUÁRIO */}
@@ -13,7 +15,7 @@ export default function RegistroCard({ registro, aoEditar, aoExcluir }) {
         style={{
           fontSize: 17,
           fontWeight: "bold",
-          color: "#0F172A",
+          color: tema.text,
           marginBottom: 8,
         }}
       >
@@ -22,19 +24,21 @@ export default function RegistroCard({ registro, aoEditar, aoExcluir }) {
 
       {/* RESULTADO */}
 
-      <Text style={{ color: "#64748B" }}>
+      <Text style={{ color: tema.subtitle }}>
         Resultado: {registro.contador} / {registro.meta}
       </Text>
 
       {/* PROGRESSO */}
 
-      <Text style={{ color: "#64748B" }}>Progresso: {registro.progresso}%</Text>
+      <Text style={{ color: tema.subtitle }}>
+        Progresso: {registro.progresso}%
+      </Text>
 
       {/* DATA */}
 
       <Text
         style={{
-          color: "#64748B",
+          color: tema.subtitle,
           fontSize: 12,
           marginTop: 8,
         }}
@@ -55,7 +59,7 @@ export default function RegistroCard({ registro, aoEditar, aoExcluir }) {
         <Pressable
           style={{
             flex: 1,
-            backgroundColor: colors.primary,
+            backgroundColor: tema.primary,
             padding: 10,
             borderRadius: 8,
             marginRight: 5,
@@ -63,7 +67,9 @@ export default function RegistroCard({ registro, aoEditar, aoExcluir }) {
           }}
           onPress={aoEditar}
         >
-          <Text style={{ color: "#FFFFFF", fontWeight: "bold" }}>Editar</Text>
+          <Text style={{ color: tema.onAccent, fontWeight: "bold" }}>
+            Editar
+          </Text>
         </Pressable>
 
         {/* EXCLUIR */}
@@ -71,7 +77,7 @@ export default function RegistroCard({ registro, aoEditar, aoExcluir }) {
         <Pressable
           style={{
             flex: 1,
-            backgroundColor: colors.danger,
+            backgroundColor: tema.danger,
             padding: 10,
             borderRadius: 8,
             marginLeft: 5,
@@ -79,7 +85,9 @@ export default function RegistroCard({ registro, aoEditar, aoExcluir }) {
           }}
           onPress={aoExcluir}
         >
-          <Text style={{ color: "#FFFFFF", fontWeight: "bold" }}>Excluir</Text>
+          <Text style={{ color: tema.onAccent, fontWeight: "bold" }}>
+            Excluir
+          </Text>
         </Pressable>
       </View>
     </MeuCartao>

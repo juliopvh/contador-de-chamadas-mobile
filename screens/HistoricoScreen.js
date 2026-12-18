@@ -13,8 +13,6 @@ import { useFocusEffect } from "@react-navigation/native";
 
 import { useSQLiteContext } from "expo-sqlite";
 
-import { colors } from "../colors";
-
 // IMPORTANDO O COMPONENTE REUTILIZÁVEL
 import RegistroCard from "../components/RegistroCard";
 import { useAppContext } from "../contexts/AppContext";
@@ -176,7 +174,7 @@ export default function HistoricoScreen({ navigation }) {
       {/* LISTA DE REGISTROS */}
 
       {carregando ? (
-        <ActivityIndicator size="large" color={colors.primary} />
+        <ActivityIndicator size="large" color={tema.primary} />
       ) : (
         <FlatList
           data={historico}
@@ -186,7 +184,7 @@ export default function HistoricoScreen({ navigation }) {
             <Text
               style={{
                 textAlign: "center",
-                color: colors.light.subtitle,
+                color: tema.subtitle,
                 marginTop: 40,
               }}
             >
@@ -201,7 +199,7 @@ export default function HistoricoScreen({ navigation }) {
       {!carregando && historico.length > 0 && (
         <Pressable
           style={{
-            backgroundColor: colors.danger,
+            backgroundColor: tema.danger,
             padding: 15,
             borderRadius: 12,
             alignItems: "center",
@@ -211,7 +209,7 @@ export default function HistoricoScreen({ navigation }) {
         >
           <Text
             style={{
-              color: "#FFFFFF",
+              color: tema.onAccent,
               fontWeight: "bold",
             }}
           >

@@ -4,16 +4,17 @@ import { View, Text, TextInput, Pressable, ScrollView } from "react-native";
 
 import { useSQLiteContext } from "expo-sqlite";
 
-import { colors } from "../colors";
-
 import { styles } from "../styles";
 
 import { atualizarRegistro } from "../services/database";
 import CampoTexto from "../components/CampoTexto";
+import { useAppContext } from "../contexts/AppContext";
 
 export default function EditarRegistroScreen({ route, navigation }) {
   // CONECTAR AO BANCO
   const db = useSQLiteContext();
+
+  const { tema } = useAppContext();
 
   // RECEBER O REGISTRO SELECIONADO
   const { registro } = route.params;
@@ -119,20 +120,23 @@ export default function EditarRegistroScreen({ route, navigation }) {
         flexGrow: 1,
         padding: 20,
         justifyContent: "center",
-        backgroundColor: colors.light.background,
+        backgroundColor: tema.background,
       }}
     >
       <View
         style={[
           styles.cartao,
           {
-            backgroundColor: "#FFFFFF",
+            backgroundColor: tema.surface,
+            borderColor: tema.border,
             maxWidth: 450,
             alignSelf: "center",
           },
         ]}
       >
-        <Text style={[styles.titulo, { marginBottom: 20 }]}>
+        <Text
+          style={[styles.titulo, { marginBottom: 20, color: tema.text }]}
+        >
           Editar Registro
         </Text>
 
@@ -147,7 +151,9 @@ export default function EditarRegistroScreen({ route, navigation }) {
 
         {/* CAMPO CONTADOR */}
 
-        <Text style={{ fontWeight: "bold", marginBottom: 6 }}>
+        <Text
+          style={{ fontWeight: "bold", marginBottom: 6, color: tema.text }}
+        >
           Resultado do contador
         </Text>
 
@@ -156,18 +162,23 @@ export default function EditarRegistroScreen({ route, navigation }) {
             styles.input,
             {
               marginBottom: 18,
-              borderColor: "#CBD5E1",
+              borderColor: tema.border,
+              backgroundColor: tema.inputBackground,
+              color: tema.text,
             },
           ]}
           value={contador}
           onChangeText={setContador}
           keyboardType="number-pad"
           placeholder="Digite o resultado"
+          placeholderTextColor={tema.placeholder}
         />
 
         {/* CAMPO META */}
 
-        <Text style={{ fontWeight: "bold", marginBottom: 6 }}>
+        <Text
+          style={{ fontWeight: "bold", marginBottom: 6, color: tema.text }}
+        >
           Meta definida
         </Text>
 
@@ -176,13 +187,16 @@ export default function EditarRegistroScreen({ route, navigation }) {
             styles.input,
             {
               marginBottom: 18,
-              borderColor: "#CBD5E1",
+              borderColor: tema.border,
+              backgroundColor: tema.inputBackground,
+              color: tema.text,
             },
           ]}
           value={meta}
           onChangeText={setMeta}
           keyboardType="number-pad"
           placeholder="Digite a meta"
+          placeholderTextColor={tema.placeholder}
         />
 
         {/* MENSAGEM DE VALIDAÇÃO */}
@@ -190,7 +204,7 @@ export default function EditarRegistroScreen({ route, navigation }) {
         {mensagem !== "" && (
           <Text
             style={{
-              color: colors.danger,
+              color: tema.danger,
               marginBottom: 15,
               textAlign: "center",
               fontWeight: "bold",
@@ -207,7 +221,7 @@ export default function EditarRegistroScreen({ route, navigation }) {
           style={[
             styles.botao,
             {
-              backgroundColor: colors.success,
+              backgroundColor: tema.primary,
               marginBottom: 10,
             },
           ]}
@@ -224,12 +238,16 @@ export default function EditarRegistroScreen({ route, navigation }) {
           style={[
             styles.botao,
             {
-              backgroundColor: colors.secondary,
+              backgroundColor: tema.surfaceAlt,
+              borderWidth: 1,
+              borderColor: tema.border,
             },
           ]}
           onPress={() => navigation.goBack()}
         >
-          <Text style={styles.textoBotao}>Cancelar</Text>
+          <Text style={[styles.textoBotao, { color: tema.text }]}>
+            Cancelar
+          </Text>
         </Pressable>
       </View>
     </ScrollView>

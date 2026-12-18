@@ -1,7 +1,11 @@
 // COMPONENTE: PADRONIZAÇÕES DOS BOTÕES
 import { Pressable, Text } from "react-native";
 
+import { useAppContext } from "../contexts/AppContext";
+
 export default function MeuBotao({ titulo, cor, onPress }) {
+  const { tema } = useAppContext();
+
   return (
     <Pressable
       onPress={onPress}
@@ -14,7 +18,7 @@ export default function MeuBotao({ titulo, cor, onPress }) {
     >
       <Text
         style={{
-          color: "#FFFFFF",
+          color: tema.onAccent,
           fontWeight: "bold",
         }}
       >

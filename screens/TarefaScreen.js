@@ -19,7 +19,11 @@ import {
   excluirTarefa,
 } from "../services/api";
 
+import { useAppContext } from "../contexts/AppContext";
+
 export default function TarefasScreen() {
+  const { tema } = useAppContext();
+
   const [tarefas, setTarefas] = useState([]);
 
   const [titulo, setTitulo] = useState("");
@@ -35,6 +39,42 @@ export default function TarefasScreen() {
   const [atualizando, setAtualizando] = useState(false);
 
   const [erro, setErro] = useState("");
+
+  // FILTRO SELECIONADO: "todas" | "concluidas" | "pendentes"
+  const [filtro, setFiltro] = useState("todas");
+
+  // =================================
+  // INDICADORES DO DASHBOARD
+  // =================================
+
+  const totalTarefas = tarefas.length;
+
+  const tarefasConcluidas = tarefas.filter((tarefa) => tarefa.completed);
+
+  const tarefasPendentes = tarefas.filter((tarefa) => !tarefa.completed);
+
+  const totalConcluidas = tarefasConcluidas.length;
+
+  const totalPendentes = tarefasPendentes.length;
+
+  // =================================
+  // LISTA FILTRADA
+  // =================================
+
+  const tarefasFiltradas =
+    filtro === "concluidas"
+      ? tarefasConcluidas
+      : filtro === "pendentes"
+        ? tarefasPendentes
+        : tarefas;
+
+  // MENSAGEM DINÂMICA QUANDO NÃO HÁ REGISTROS PARA O FILTRO
+  const mensagemVazia =
+    filtro === "concluidas"
+      ? "Nenhuma tarefa concluída."
+      : filtro === "pendentes"
+        ? "Nenhuma tarefa pendente."
+        : "Nenhuma tarefa cadastrada.";
 
   // =================================
   // CONSULTAR TAREFAS
@@ -204,7 +244,9 @@ export default function TarefasScreen() {
     return (
       <View
         style={{
-          backgroundColor: "#FFFFFF",
+          backgroundColor: tema.surface,
+          borderWidth: 1,
+          borderColor: tema.border,
           padding: 15,
           borderRadius: 12,
           marginBottom: 12,
@@ -215,9 +257,12 @@ export default function TarefasScreen() {
             value={tituloEdicao}
             onChangeText={setTituloEdicao}
             placeholder="Novo título"
+            placeholderTextColor={tema.placeholder}
             style={{
               borderWidth: 1,
-              borderColor: "#CBD5E1",
+              borderColor: tema.border,
+              backgroundColor: tema.inputBackground,
+              color: tema.text,
               borderRadius: 8,
               padding: 10,
               marginBottom: 10,
@@ -228,7 +273,7 @@ export default function TarefasScreen() {
             style={{
               fontSize: 16,
               fontWeight: "bold",
-              color: item.completed ? "#16A34A" : "#1E293B",
+              color: item.completed ? tema.success : tema.text,
               textDecorationLine: item.completed ? "line-through" : "none",
             }}
           >
@@ -238,7 +283,7 @@ export default function TarefasScreen() {
 
         <Text
           style={{
-            color: "#64748B",
+            color: tema.subtitle,
             marginTop: 5,
           }}
         >
@@ -256,12 +301,12 @@ export default function TarefasScreen() {
           <Pressable
             onPress={() => alternarStatus(item)}
             style={{
-              backgroundColor: "#2563EB",
+              backgroundColor: tema.primary,
               padding: 9,
               borderRadius: 7,
             }}
           >
-            <Text style={{ color: "#FFFFFF" }}>
+            <Text style={{ color: tema.onAccent }}>
               {item.completed ? "Reabrir" : "Concluir"}
             </Text>
           </Pressable>
@@ -271,12 +316,12 @@ export default function TarefasScreen() {
               disabled={salvando}
               onPress={() => salvarEdicao(item)}
               style={{
-                backgroundColor: "#16A34A",
+                backgroundColor: tema.primary,
                 padding: 9,
                 borderRadius: 7,
               }}
             >
-              <Text style={{ color: "#FFFFFF" }}>Salvar</Text>
+              <Text style={{ color: tema.onAccent }}>Salvar</Text>
             </Pressable>
           ) : (
             <Pressable
@@ -285,24 +330,26 @@ export default function TarefasScreen() {
                 setTituloEdicao(item.title);
               }}
               style={{
-                backgroundColor: "#D97706",
+                backgroundColor: tema.surfaceAlt,
+                borderWidth: 1,
+                borderColor: tema.border,
                 padding: 9,
                 borderRadius: 7,
               }}
             >
-              <Text style={{ color: "#FFFFFF" }}>Editar</Text>
+              <Text style={{ color: tema.text }}>Editar</Text>
             </Pressable>
           )}
 
           <Pressable
             onPress={() => confirmarExclusao(item)}
             style={{
-              backgroundColor: "#DC2626",
+              backgroundColor: tema.danger,
               padding: 9,
               borderRadius: 7,
             }}
           >
-            <Text style={{ color: "#FFFFFF" }}>Excluir</Text>
+            <Text style={{ color: tema.onAccent }}>Excluir</Text>
           </Pressable>
         </View>
       </View>
@@ -317,7 +364,7 @@ export default function TarefasScreen() {
     <View
       style={{
         flex: 1,
-        backgroundColor: "#F1F5F9",
+        backgroundColor: tema.background,
         padding: 15,
       }}
     >
@@ -325,21 +372,149 @@ export default function TarefasScreen() {
         style={{
           fontSize: 25,
           fontWeight: "bold",
-          color: "#1E3A8A",
+          color: tema.text,
           marginBottom: 15,
         }}
       >
         Gerenciador de Tarefas
       </Text>
 
+      {/* ==============================
+          DASHBOARD DE PRODUTIVIDADE
+      ============================== */}
+
+      <View
+        style={{
+          flexDirection: "row",
+          gap: 10,
+          marginBottom: 15,
+        }}
+      >
+        {/* TOTAL */}
+
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: tema.surface,
+            borderWidth: 1,
+            borderColor: tema.border,
+            borderRadius: 14,
+            paddingVertical: 12,
+            paddingHorizontal: 8,
+            alignItems: "center",
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 26,
+              fontWeight: "800",
+              color: tema.text,
+            }}
+          >
+            {totalTarefas}
+          </Text>
+
+          <Text
+            style={{
+              fontSize: 11,
+              fontWeight: "700",
+              letterSpacing: 0.4,
+              color: tema.subtitle,
+              marginTop: 2,
+              textAlign: "center",
+            }}
+          >
+            Total
+          </Text>
+        </View>
+
+        {/* CONCLUÍDAS */}
+
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: tema.surface,
+            borderWidth: 1,
+            borderColor: tema.border,
+            borderRadius: 14,
+            paddingVertical: 12,
+            paddingHorizontal: 8,
+            alignItems: "center",
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 26,
+              fontWeight: "800",
+              color: tema.success,
+            }}
+          >
+            {totalConcluidas}
+          </Text>
+
+          <Text
+            style={{
+              fontSize: 11,
+              fontWeight: "700",
+              letterSpacing: 0.4,
+              color: tema.subtitle,
+              marginTop: 2,
+              textAlign: "center",
+            }}
+          >
+            Concluídas
+          </Text>
+        </View>
+
+        {/* PENDENTES */}
+
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: tema.surface,
+            borderWidth: 1,
+            borderColor: tema.border,
+            borderRadius: 14,
+            paddingVertical: 12,
+            paddingHorizontal: 8,
+            alignItems: "center",
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 26,
+              fontWeight: "800",
+              color: tema.warning,
+            }}
+          >
+            {totalPendentes}
+          </Text>
+
+          <Text
+            style={{
+              fontSize: 11,
+              fontWeight: "700",
+              letterSpacing: 0.4,
+              color: tema.subtitle,
+              marginTop: 2,
+              textAlign: "center",
+            }}
+          >
+            Pendentes
+          </Text>
+        </View>
+      </View>
+
       <TextInput
         value={titulo}
         onChangeText={setTitulo}
         placeholder="Digite uma nova tarefa..."
+        placeholderTextColor={tema.placeholder}
         style={{
-          backgroundColor: "#FFFFFF",
+          backgroundColor: tema.inputBackground,
           borderWidth: 1,
-          borderColor: "#CBD5E1",
+          borderColor: tema.border,
+          color: tema.text,
           borderRadius: 10,
           padding: 13,
           marginBottom: 10,
@@ -350,7 +525,7 @@ export default function TarefasScreen() {
         disabled={salvando}
         onPress={adicionarTarefa}
         style={{
-          backgroundColor: "#2563EB",
+          backgroundColor: tema.primary,
           padding: 14,
           borderRadius: 10,
           alignItems: "center",
@@ -359,7 +534,7 @@ export default function TarefasScreen() {
       >
         <Text
           style={{
-            color: "#FFFFFF",
+            color: tema.onAccent,
             fontWeight: "bold",
           }}
         >
@@ -371,19 +546,72 @@ export default function TarefasScreen() {
         style={{
           fontSize: 18,
           fontWeight: "bold",
-          marginBottom: 12,
+          color: tema.text,
+          marginBottom: 10,
         }}
       >
-        Minhas tarefas ({tarefas.length})
+        Minhas tarefas ({tarefasFiltradas.length})
       </Text>
 
+      {/* ==============================
+          BOTÕES DE FILTRAGEM
+      ============================== */}
+
+      <View
+        style={{
+          flexDirection: "row",
+          gap: 8,
+          marginBottom: 15,
+        }}
+      >
+        {[
+          { chave: "todas", rotulo: "TODAS" },
+          { chave: "concluidas", rotulo: "CONCLUÍDAS" },
+          { chave: "pendentes", rotulo: "PENDENTES" },
+        ].map((opcao) => {
+          const selecionado = filtro === opcao.chave;
+
+          return (
+            <Pressable
+              key={opcao.chave}
+              accessibilityRole="button"
+              accessibilityState={{ selected: selecionado }}
+              onPress={() => setFiltro(opcao.chave)}
+              style={({ pressed }) => ({
+                flex: 1,
+                paddingVertical: 10,
+                borderRadius: 10,
+                borderWidth: 1,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: selecionado
+                  ? tema.primary
+                  : tema.surfaceAlt,
+                borderColor: selecionado ? tema.primary : tema.border,
+                opacity: pressed ? 0.8 : 1,
+              })}
+            >
+              <Text
+                style={{
+                  fontSize: 12,
+                  fontWeight: "700",
+                  color: selecionado ? tema.onAccent : tema.text,
+                }}
+              >
+                {opcao.rotulo}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
       {carregando ? (
-        <ActivityIndicator size="large" color="#2563EB" />
+        <ActivityIndicator size="large" color={tema.primary} />
       ) : erro !== "" ? (
-        <Text style={{ color: "red" }}>{erro}</Text>
+        <Text style={{ color: tema.danger }}>{erro}</Text>
       ) : (
         <FlatList
-          data={tarefas}
+          data={tarefasFiltradas}
           keyExtractor={(item) => String(item.id)}
           renderItem={renderizarTarefa}
           refreshControl={
@@ -393,9 +621,22 @@ export default function TarefasScreen() {
                 setAtualizando(true);
                 carregarTarefas();
               }}
+              tintColor={tema.subtitle}
+              colors={[tema.primary]}
+              progressBackgroundColor={tema.surface}
             />
           }
-          ListEmptyComponent={<Text>Não existem tarefas cadastradas.</Text>}
+          ListEmptyComponent={
+            <Text
+              style={{
+                color: tema.subtitle,
+                textAlign: "center",
+                marginTop: 24,
+              }}
+            >
+              {mensagemVazia}
+            </Text>
+          }
         />
       )}
     </View>
